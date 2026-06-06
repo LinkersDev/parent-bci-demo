@@ -17,6 +17,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { rewardsData } from '@/data/mockData';
+import { useStudent } from '@/hooks/useStudent';
 import { cn } from '@/lib/utils';
 
 const achievementIcons: Record<string, typeof Star> = {
@@ -39,6 +40,7 @@ const categoryColors: Record<string, string> = {
 };
 
 export function Rewards() {
+  const { selectedStudent } = useStudent();
   const nextUnlock = rewardsData.achievements.find((a) => !a.unlocked);
   const progressToNext = nextUnlock
     ? Math.round((rewardsData.totalPoints / (rewardsData.totalPoints + 200)) * 100)
@@ -181,7 +183,7 @@ export function Rewards() {
                   transition={{ delay: 0.05 * i }}
                   className={cn(
                     'flex items-center gap-3 p-3 rounded-2xl',
-                    student.name === 'Safiya Abdullahi' ? 'bg-teal-50 dark:bg-teal-900/20 ring-1 ring-teal-200 dark:ring-teal-800' : 'hover:bg-accent/30 transition-colors'
+                    student.name === selectedStudent.name ? 'bg-teal-50 dark:bg-teal-900/20 ring-1 ring-teal-200 dark:ring-teal-800' : 'hover:bg-accent/30 transition-colors'
                   )}
                 >
                   <div className={cn(

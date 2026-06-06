@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Clock, CheckCircle2, ShieldCheck, Stethoscope, User } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { incidents } from '@/data/mockData';
+import { getStudentData } from '@/data/mockData';
+import { useStudent } from '@/hooks/useStudent';
 import { cn } from '@/lib/utils';
 
 const severityConfig = {
@@ -14,9 +15,15 @@ const severityConfig = {
 };
 
 export function Incidents() {
+  const { selectedStudent } = useStudent();
+  const { incidents } = getStudentData(selectedStudent.id);
   const [acknowledgedIds, setAcknowledgedIds] = useState<number[]>(
     incidents.filter((i) => i.acknowledged).map((i) => i.id)
   );
+
+  useEffect(() => {
+    setAcknowledgedIds(incidents.filter((i) => i.acknowledged).map((i) => i.id));
+  }, [selectedStudent.id]);
 
   const handleAcknowledge = (id: number) => {
     setAcknowledgedIds((prev: number[]) => [...prev, id]);

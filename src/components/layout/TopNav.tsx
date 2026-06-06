@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -7,12 +7,6 @@ import {
   Sun,
   Moon,
   ChevronDown,
-  MapPin,
-  FileCheck,
-  AlertCircle,
-  Trophy,
-  Bus,
-  BookOpen,
   X,
   LogOut,
 } from 'lucide-react';
@@ -31,33 +25,12 @@ export function TopNav({ sidebarCollapsed, onLogout, forceMobile }: TopNavProps)
   const { resolvedTheme, setTheme } = useTheme();
   const { selectedStudent, setSelectedStudent } = useStudent();
   const navigate = useNavigate();
-  const [notifOpen, setNotifOpen] = useState(false);
+  const location = useLocation();
   const [studentOpen, setStudentOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  const getNotifIcon = (type: string) => {
-    switch (type) {
-      case 'event': return <MapPin className="w-4 h-4 text-teal-500" />;
-      case 'homework': return <BookOpen className="w-4 h-4 text-amber-500" />;
-      case 'alert': return <AlertCircle className="w-4 h-4 text-rose-500" />;
-      case 'result': return <FileCheck className="w-4 h-4 text-violet-500" />;
-      case 'achievement': return <Trophy className="w-4 h-4 text-amber-500" />;
-      case 'bus': return <Bus className="w-4 h-4 text-sky-500" />;
-      case 'incident': return <AlertCircle className="w-4 h-4 text-orange-500" />;
-      default: return <Bell className="w-4 h-4 text-teal-500" />;
-    }
-  };
-
-  const getCategoryColor = (category: string) => {
-    switch (category) {
-      case 'urgent': return 'bg-rose-500';
-      case 'important': return 'bg-amber-500';
-      case 'positive': return 'bg-emerald-500';
-      default: return 'bg-teal-500';
-    }
-  };
 
   return (
     <>
@@ -105,60 +78,17 @@ export function TopNav({ sidebarCollapsed, onLogout, forceMobile }: TopNavProps)
           </AnimatePresence>
         </button>
 
-        <div className="relative">
-          <button
-            onClick={() => setNotifOpen(!notifOpen)}
-            className="relative p-2 sm:p-2.5 rounded-xl hover:bg-accent transition-colors"
-          >
-            <Bell className="w-5 h-5" />
-            {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 rounded-full text-[10px] text-white flex items-center justify-center font-bold">
-                {unreadCount}
-              </span>
-            )}
-          </button>
-
-          <AnimatePresence>
-            {notifOpen && (
-              <>
-                <div className="fixed inset-0 z-40" onClick={() => setNotifOpen(false)} />
-                <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                  className="absolute right-0 top-14 z-50 w-[calc(100vw-2rem)] sm:w-96 max-w-96 bg-card border rounded-3xl shadow-2xl overflow-hidden"
-                >
-                  <div className="p-4 border-b flex items-center justify-between">
-                    <h3 className="font-semibold">Notifications</h3>
-                    <span className="text-xs text-muted-foreground">{unreadCount} unread</span>
-                  </div>
-                  <div className="max-h-96 overflow-y-auto">
-                    {notifications.map((n) => (
-                      <div
-                        key={n.id}
-                        className={cn(
-                          'flex items-start gap-3 p-4 hover:bg-accent/50 transition-colors border-b last:border-0',
-                          !n.read && 'bg-teal-50/50 dark:bg-teal-900/10'
-                        )}
-                      >
-                        <div className="mt-0.5">{getNotifIcon(n.type)}</div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <p className="text-sm font-medium">{n.title}</p>
-                            <span className={cn('w-1.5 h-1.5 rounded-full', getCategoryColor(n.category))} />
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-0.5">{n.message}</p>
-                          <p className="text-[10px] text-muted-foreground mt-1">{n.time}</p>
-                        </div>
-                        {!n.read && <div className="w-2 h-2 bg-teal-500 rounded-full mt-1.5 shrink-0" />}
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </>
-            )}
-          </AnimatePresence>
-        </div>
+        <button
+          onClick={() => navigate('/notifications')}
+          className="relative p-2 sm:p-2.5 rounded-xl hover:bg-accent transition-colors"
+        >
+          <Bell className="w-5 h-5" />
+          {unreadCount > 0 && (
+            <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 rounded-full text-[10px] text-white flex items-center justify-center font-bold">
+              {unreadCount}
+            </span>
+          )}
+        </button>
 
         <div className="relative">
           <button
@@ -188,13 +118,7 @@ export function TopNav({ sidebarCollapsed, onLogout, forceMobile }: TopNavProps)
                   {/* Current Student Header */}
                   <div className="p-4 border-b">
                     <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Current Student</p>
-                    <button
-                      onClick={() => {
-                        setStudentOpen(false);
-                        navigate(`/student/${selectedStudent.id}`);
-                      }}
-                      className="flex items-center gap-3 w-full p-3 rounded-2xl bg-teal-50 dark:bg-teal-900/20 hover:bg-teal-100 dark:hover:bg-teal-900/30 transition-colors text-left"
-                    >
+                    <div className="flex items-center gap-3 w-full p-3 rounded-2xl bg-teal-50 dark:bg-teal-900/20">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-white text-sm font-bold">
                         {selectedStudent.avatar}
                       </div>
@@ -202,8 +126,7 @@ export function TopNav({ sidebarCollapsed, onLogout, forceMobile }: TopNavProps)
                         <p className="text-sm font-medium">{selectedStudent.name}</p>
                         <p className="text-xs text-muted-foreground">{selectedStudent.grade} · {selectedStudent.class}</p>
                       </div>
-                      <span className="text-[10px] font-medium text-teal-700 dark:text-teal-300 bg-teal-100 dark:bg-teal-900/40 px-2 py-0.5 rounded-full shrink-0">View Profile</span>
-                    </button>
+                    </div>
                   </div>
 
                   {/* Switch Student */}
@@ -217,7 +140,9 @@ export function TopNav({ sidebarCollapsed, onLogout, forceMobile }: TopNavProps)
                             onClick={() => {
                               setSelectedStudent(s);
                               setStudentOpen(false);
-                              navigate(`/student/${s.id}`);
+                              if (location.pathname !== '/') {
+                                navigate('/', { replace: true });
+                              }
                             }}
                             className="flex items-center gap-3 w-full p-3 rounded-2xl hover:bg-accent/50 transition-colors text-left"
                           >

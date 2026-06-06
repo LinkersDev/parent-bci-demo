@@ -2,7 +2,8 @@ import { motion } from 'framer-motion';
 import { BookOpen, Target, CheckCircle2, Clock, User } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { lessonPlans } from '@/data/mockData';
+import { getStudentData } from '@/data/mockData';
+import { useStudent } from '@/hooks/useStudent';
 import { cn } from '@/lib/utils';
 
 const subjectIcons: Record<string, typeof BookOpen> = {
@@ -24,11 +25,14 @@ const subjectColors: Record<string, string> = {
 };
 
 export function LessonPlans() {
+  const { selectedStudent } = useStudent();
+  const { lessonPlans } = getStudentData(selectedStudent.id);
+
   return (
     <div className="space-y-4 sm:space-y-6">
       <div>
         <h1 className="text-xl sm:text-3xl font-bold tracking-tight">Approved Lesson Plans</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">What Safiya is currently learning in each subject</p>
+        <p className="text-sm text-muted-foreground mt-0.5">What {selectedStudent.name} is currently learning in each subject</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">

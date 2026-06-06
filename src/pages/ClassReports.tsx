@@ -3,10 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Download, TrendingUp, Clock, FileSpreadsheet, FileText, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { classReports } from '@/data/mockData';
+import { getStudentData } from '@/data/mockData';
+import { useStudent } from '@/hooks/useStudent';
 import { cn } from '@/lib/utils';
 
 export function ClassReports() {
+  const { selectedStudent } = useStudent();
+  const { classReports } = getStudentData(selectedStudent.id);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const getPointsVariant = (points: number): 'success' | 'default' | 'warning' => {

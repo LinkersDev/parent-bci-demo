@@ -2,7 +2,8 @@ import { motion } from 'framer-motion';
 import { CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CircularProgress } from '@/components/shared/CircularProgress';
-import { attendanceData } from '@/data/mockData';
+import { getStudentData } from '@/data/mockData';
+import { useStudent } from '@/hooks/useStudent';
 import { cn } from '@/lib/utils';
 
 const statusIcon = {
@@ -24,11 +25,15 @@ const statusLabel = {
 };
 
 export function Attendance() {
+  const { selectedStudent } = useStudent();
+  const { attendance: attendanceData } = getStudentData(selectedStudent.id);
+  const monthTotal = attendanceData.presentThisMonth + attendanceData.absentThisMonth + attendanceData.lateThisMonth;
+
   return (
     <div className="space-y-4 sm:space-y-6">
       <div>
         <h1 className="text-xl sm:text-3xl font-bold tracking-tight">Attendance Center</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">Track Safiya's attendance, punctuality, and school days</p>
+        <p className="text-sm text-muted-foreground mt-0.5">Track {selectedStudent.name}'s attendance, punctuality, and school days</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -39,7 +44,7 @@ export function Attendance() {
         </motion.div>
 
         {[
-          { label: 'Present This Month', value: attendanceData.presentThisMonth, icon: CheckCircle2, color: 'text-emerald-500', sub: 'out of 20 school days' },
+          { label: 'Present This Month', value: attendanceData.presentThisMonth, icon: CheckCircle2, color: 'text-emerald-500', sub: `out of ${monthTotal} school days` },
           { label: 'Absent This Month', value: attendanceData.absentThisMonth, icon: XCircle, color: 'text-rose-500', sub: 'sick leave recorded' },
           { label: 'Late Arrivals', value: attendanceData.lateThisMonth, icon: Clock, color: 'text-amber-500', sub: 'traffic related' },
         ].map((stat, i) => (
@@ -63,7 +68,7 @@ export function Attendance() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
         <Card className="border-0 shadow-md shadow-slate-200/50 dark:shadow-black/20">
           <CardHeader>
-            <CardTitle className="text-lg">Last 10 Attendance Records</CardTitle>
+            <CardTitle className="text-lg">This Month — Attendance Records</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">

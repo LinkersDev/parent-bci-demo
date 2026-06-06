@@ -10,6 +10,7 @@ import {
   BookOpen,
   ClipboardList,
   AlertTriangle,
+  Bell,
   X,
   ChevronLeft,
   ChevronRight,
@@ -26,6 +27,7 @@ const navItems = [
   { label: 'Homework', icon: BookOpen, path: '/homework' },
   { label: 'Lesson Plans', icon: ClipboardList, path: '/lessons' },
   { label: 'Incidents', icon: AlertTriangle, path: '/incidents' },
+  { label: 'Notifications', icon: Bell, path: '/notifications' },
 ];
 
 const bottomNavItems = [
@@ -40,6 +42,7 @@ const moreNavItems = [
   { label: 'Bus Info', icon: Bus, path: '/bus' },
   { label: 'Lesson Plans', icon: ClipboardList, path: '/lessons' },
   { label: 'Incidents', icon: AlertTriangle, path: '/incidents' },
+  { label: 'Notifications', icon: Bell, path: '/notifications' },
 ];
 
 interface SidebarProps {

@@ -1,5 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
-import { currentStudent } from '@/data/mockData';
+import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
+import { currentStudent, students } from '@/data/mockData';
 
 export interface Student {
   id: string;
@@ -24,10 +24,30 @@ interface StudentContextType {
   setSelectedStudent: (student: Student) => void;
 }
 
+const STORAGE_KEY = 'bci_selected_student_id';
+
+function getInitialStudent(): Student {
+  try {
+    const savedId = localStorage.getItem(STORAGE_KEY);
+    if (savedId) {
+      const found = students.find((s) => s.id === savedId);
+      if (found) return found;
+    }
+  } catch { /* no localStorage */ }
+  return currentStudent;
+}
+
 const StudentContext = createContext<StudentContextType | undefined>(undefined);
 
 export function StudentProvider({ children }: { children: ReactNode }) {
-  const [selectedStudent, setSelectedStudent] = useState<Student>(currentStudent);
+  const [selectedStudent, setSelectedStudentState] = useState<Student>(getInitialStudent);
+
+  const setSelectedStudent = useCallback((student: Student) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, student.id);
+    } catch { /* no localStorage */ }
+    setSelectedStudentState(student);
+  }, []);
 
   return (
     <StudentContext.Provider value={{ selectedStudent, setSelectedStudent }}>

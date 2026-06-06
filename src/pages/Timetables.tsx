@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, MapPin, User, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { timetable } from '@/data/mockData';
+import { getStudentData } from '@/data/mockData';
+import { useStudent } from '@/hooks/useStudent';
 import { cn } from '@/lib/utils';
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
 export function Timetables() {
+  const { selectedStudent } = useStudent();
+  const { timetable } = getStudentData(selectedStudent.id);
   const [selectedDay, setSelectedDay] = useState('Monday');
   const currentDayData = timetable.find((d) => d.day === selectedDay);
 
@@ -15,7 +18,7 @@ export function Timetables() {
     <div className="space-y-4 sm:space-y-6">
       <div>
         <h1 className="text-xl sm:text-3xl font-bold tracking-tight">Timetables</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">Weekly class schedule for Emma Johnson</p>
+        <p className="text-sm text-muted-foreground mt-0.5">Weekly class schedule for {selectedStudent.name}</p>
       </div>
 
       {/* Day Selector - Mobile */}
