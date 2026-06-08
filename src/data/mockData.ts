@@ -8,7 +8,7 @@ export const parentProfile = {
 
 export const currentStudent = {
   id: 's1',
-  name: 'Ahmed Abdi',
+  name: 'Ahmed Abdullahi',
   grade: 'Grade 7',
   class: '7B',
   rollNumber: '2024-0712',
@@ -489,6 +489,135 @@ export const lessonPlans = [
     status: 'Active',
   },
 ];
+export const lessonPlanDetails = [
+  {
+    subject: 'Science',
+    week: 'Week 1',
+    dateRange: '24 May 2026 – 26 May 2026',
+    topics: ['Push and Pull', 'Electricity'],
+    learningObjectives: [
+      'Describe pushes and pulls in everyday life',
+      'Identify parts of a simple electrical circuit',
+      'Explain how electricity works',
+    ],
+    classActivities: [
+      'Push and pull demonstrations',
+      'Sorting actions into push and pull',
+      'Circuit observation activity',
+      'Circuit labeling exercise',
+      'Group discussion',
+    ],
+    keyVocabulary: ['Push', 'Pull', 'Force', 'Move', 'Electricity', 'Battery', 'Bulb', 'Wire', 'Circuit', 'Switch'],
+    homework: [
+      'Draw two examples of a push',
+      'Draw two examples of a pull',
+      'Draw and label a simple circuit',
+    ],
+  },
+  {
+    subject: 'Mathematics',
+    week: 'Week 1',
+    dateRange: '24 May 2026 – 26 May 2026',
+    topics: ['Numbers to 100', 'Comparing Numbers'],
+    learningObjectives: [
+      'Count numbers up to 100',
+      'Compare numbers using greater than and less than',
+      'Arrange numbers in order',
+    ],
+    classActivities: [
+      'Number matching',
+      'Counting games',
+      'Number ordering exercises',
+      'Group activities',
+    ],
+    keyVocabulary: ['Number', 'Greater Than', 'Less Than', 'Equal', 'Compare'],
+    homework: [
+      'Complete number comparison worksheet',
+      'Write numbers from 1 to 100',
+    ],
+  },
+  {
+    subject: 'English',
+    week: 'Week 1',
+    dateRange: '24 May 2026 – 26 May 2026',
+    topics: ['Alphabet Review', 'Simple Sentences'],
+    learningObjectives: [
+      'Recognize alphabet letters',
+      'Read simple words',
+      'Build simple sentences',
+    ],
+    classActivities: [
+      'Reading practice',
+      'Letter recognition',
+      'Sentence building games',
+    ],
+    keyVocabulary: ['Letter', 'Word', 'Sentence', 'Read', 'Write'],
+    homework: [
+      'Read a short passage',
+      'Write five simple sentences',
+    ],
+  },
+  {
+    subject: 'Arabic',
+    week: 'Week 1',
+    dateRange: '24 May 2026 – 26 May 2026',
+    topics: ['Arabic Letters Review', 'Simple Vocabulary'],
+    learningObjectives: [
+      'Identify Arabic letters',
+      'Read simple words',
+      'Improve pronunciation',
+    ],
+    classActivities: [
+      'Letter tracing',
+      'Reading exercises',
+      'Vocabulary practice',
+    ],
+    keyVocabulary: ['حرف', 'كلمة', 'قراءة', 'كتابة'],
+    homework: [
+      'Practice writing Arabic letters',
+      'Read five Arabic words',
+    ],
+  },
+  {
+    subject: 'ICT',
+    week: 'Week 1',
+    dateRange: '24 May 2026 – 26 May 2026',
+    topics: ['Computer Basics', 'Parts of a Computer'],
+    learningObjectives: [
+      'Identify computer components',
+      'Understand basic computer usage',
+    ],
+    classActivities: [
+      'Computer identification',
+      'Interactive discussion',
+      'Matching exercises',
+    ],
+    keyVocabulary: ['Monitor', 'Keyboard', 'Mouse', 'CPU', 'Computer'],
+    homework: [
+      'Draw and label computer parts',
+    ],
+  },
+  {
+    subject: 'Islamic Studies',
+    week: 'Week 1',
+    dateRange: '24 May 2026 – 26 May 2026',
+    topics: ['Good Manners', 'Respect for Parents'],
+    learningObjectives: [
+      'Understand respectful behavior',
+      'Apply good manners in daily life',
+    ],
+    classActivities: [
+      'Storytelling',
+      'Group discussion',
+      'Reflection activities',
+    ],
+    keyVocabulary: ['Respect', 'Kindness', 'Manners', 'Family'],
+    homework: [
+      'Write three examples of good manners',
+    ],
+  },
+];
+
 export const incidents = [
   {
     id: 1,
