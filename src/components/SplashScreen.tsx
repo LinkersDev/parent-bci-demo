@@ -1,30 +1,12 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 interface SplashScreenProps {
   onComplete: () => void;
 }
 
 export function SplashScreen({ onComplete }: SplashScreenProps) {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false);
-    }, 4500);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <AnimatePresence onExitComplete={onComplete}>
-      {visible && (
-        <motion.div
-          key="splash"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-teal-900 via-emerald-900 to-teal-950"
-        >
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-teal-900 via-emerald-900 to-teal-950">
           {/* Background glow effects */}
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
@@ -42,7 +24,8 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
             <motion.div
               initial={{ width: 160, height: 160 }}
               animate={{ width: '75vw', height: '75vh' }}
-              transition={{ delay: 1.2, duration: 2.5, ease: 'easeInOut' }}
+              transition={{ delay: 0, duration: 2.5, ease: 'easeInOut' }}
+              onAnimationComplete={onComplete}
               className="rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-2xl shadow-black/30 overflow-hidden"
             >
               <motion.img
@@ -50,7 +33,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
                 alt="BCIS Logo"
                 initial={{ width: 112, height: 112 }}
                 animate={{ width: '70vw', height: '70vh' }}
-                transition={{ delay: 1.2, duration: 2.5, ease: 'easeInOut' }}
+                transition={{ delay: 0, duration: 2.5, ease: 'easeInOut' }}
                 className="object-contain"
               />
             </motion.div>
@@ -60,23 +43,13 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
+            transition={{ delay: 0.4, duration: 1 }}
             className="relative z-10 text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center px-6"
           >
             British Canadian
             <br />
             <span className="text-teal-300">International School</span>
           </motion.h1>
-
-          {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="relative z-10 mt-3 text-sm text-white/50 tracking-widest uppercase"
-          >
-            Parent Portal
-          </motion.p>
 
           {/* Loading bar */}
           <motion.div
@@ -92,8 +65,6 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               className="w-1/2 h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-400"
             />
           </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    </div>
   );
 }

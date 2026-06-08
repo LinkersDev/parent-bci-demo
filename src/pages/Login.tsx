@@ -64,24 +64,14 @@ export function Login({ onLogin }: LoginProps) {
       ))}
 
       {/* Main glass card */}
-      <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-md mx-4"
-      >
+      <div className="relative z-10 w-full max-w-md mx-4">
         <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl shadow-black/30">
           {/* Inner glow at top */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-teal-400/50 to-transparent" />
 
           <div className="relative p-5 sm:p-6">
             {/* Logo */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="flex justify-center mb-4"
-            >
+            <div className="flex justify-center mb-4">
               <div className="relative">
                 <img
                   src="/bcis-logo.jpg"
@@ -89,15 +79,10 @@ export function Login({ onLogin }: LoginProps) {
                   className="w-64 h-auto rounded-2xl shadow-xl"
                 />
               </div>
-            </motion.div>
+            </div>
 
             {/* Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-center mb-4"
-            >
+            <div className="text-center mb-4">
               <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">
                 Welcome to BCI
               </h1>
@@ -106,13 +91,10 @@ export function Login({ onLogin }: LoginProps) {
                 <p className="text-sm">Parent Portal</p>
                 <Sparkles className="w-4 h-4" />
               </div>
-            </motion.div>
+            </div>
 
             {/* Form */}
-            <motion.form
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
+            <form
               onSubmit={handleSubmit}
               className="space-y-3"
             >
@@ -197,22 +179,17 @@ export function Login({ onLogin }: LoginProps) {
                   </span>
                 )}
               </motion.button>
-            </motion.form>
+            </form>
 
             {/* Footer */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="mt-4 pt-3 border-t border-white/10 text-center"
-            >
+            <div className="mt-4 pt-3 border-t border-white/10 text-center">
               <p className="text-sm text-white/40">
                 Parent Portal v1.0 · BCI School
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

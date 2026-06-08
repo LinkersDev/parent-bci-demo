@@ -3,7 +3,6 @@ import { Bus, Phone, User, MapPin, Star } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { busInfo } from '@/data/mockData';
-import { cn } from '@/lib/utils';
 
 export function BusInfo() {
   return (
@@ -156,34 +155,26 @@ export function BusInfo() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MapPin className="w-5 h-5 text-rose-500" />
-              Regular Bus Stops
+              Bus Route
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              {busInfo.stops.map((stop, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * idx }}
-                  className={cn(
-                    'flex items-center gap-4 p-4 rounded-xl border-2',
-                    stop.type === 'pickup' ? 'border-teal-200 bg-teal-50 dark:border-teal-800 dark:bg-teal-900/20' : 'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-900/20'
-                  )}
-                >
-                  <div className={cn(
-                    'w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm',
-                    stop.type === 'pickup' ? 'bg-teal-500 text-white' : 'bg-emerald-500 text-white'
-                  )}>
-                    {stop.type === 'pickup' ? '↓' : '↑'}
-                  </div>
-                  <div>
-                    <p className="font-medium text-sm">{stop.location}</p>
-                    <p className="text-xs text-muted-foreground capitalize">{stop.type}</p>
-                  </div>
-                </motion.div>
-              ))}
+            <div className="flex items-center gap-3">
+              <div className="flex-1 flex items-center gap-3 p-4 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800">
+                <div className="w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-sm shrink-0">A</div>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-teal-600 dark:text-teal-400 mb-0.5">Starts From</p>
+                  <p className="font-medium text-sm">{busInfo.stops[0].location}</p>
+                </div>
+              </div>
+              <div className="text-muted-foreground font-bold text-lg shrink-0">→</div>
+              <div className="flex-1 flex items-center gap-3 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
+                <div className="w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm shrink-0">B</div>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-0.5">Ends At</p>
+                  <p className="font-medium text-sm">{busInfo.stops[busInfo.stops.length - 1].location}</p>
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>
